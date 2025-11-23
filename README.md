@@ -25,10 +25,10 @@ Voter Turnout Prediction System is a PHP, MySQL, and Machine Learning powered pl
 **📁 web/**
 - visualization.php # Chart visualization
 - pastpredictive.php # List of previous predictions
-- assets/
-- css/
-- js/
-- images/
+📁 assets/
+📁 css/
+📁 js/
+📁 images/
 
 **📁 src/**
 - python_prediction.py # Python ML Prediction script
