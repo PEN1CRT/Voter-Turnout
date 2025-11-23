@@ -1,0 +1,70 @@
+.loader{ 
+		border: 10px solid silver;  
+		border-radius: 50%;  
+		border-top: 10px solid brown;  
+		width: 50px;  
+		height: 50px;  
+		-webkit-animation: spin 2s linear infinite;  
+		animation: spin 2s linear infinite;  
+		white-space: nowrap;   
+		overflow: hidden;  
+		transform: translate(-50%, -50%);  
+		-ms-transform: translate(-50%, -50%);  
+		float:left!important;  
+		margin-right:5px!important;
+
+} 
+@-webkit-keyframes spin {  
+	0% { -webkit-transform: rotate(0deg);}  
+	100% { -webkit-transform: rotate(360deg);}
+}
+@keyframes spin { 
+	0% { transform: rotate(0deg); }
+	100% { transform: rotate(360deg); } 
+} 
+#dwin{display:none} 
+.getmeup{float:left!important; display:inline-block;}
+.zonecontent td, .zonecontent th {font-size: 16px;}
+.zonecontent td{border-bottom:1px solid #FFFFFF; color:#FFFFFF;}
+.zonecontent th{border-bottom:1px solid #FFFFFF; color:#FFFFFF;}
+.lefttd{padding-left:12px!important; color:#FFFFFF;}
+.zonecontent tr:hover .zonecontent td{background-color:#990033; color:white;}
+.tyteam {
+	font-size: 1.5em;
+	color:#E0934B;
+	font-weight: bold;
+	text-align:center;
+	text-transform:uppercase;
+}
+.berwoinput{
+	padding:8px;
+	display:block;
+	border:none;border:1px solid #ccc;
+	width:100%; height: 70px;
+}
+@media (max-width:992px){
+	.tyteam, .zonecontent .zonecontent th, td, .innerclose{font-size: 16px!important;}
+	.header h2, .close, .sportslatesthd {font-size: 24px!important;}
+	.close {
+		padding-right:15px!important; 
+		padding-left:15px!important;
+	}
+}
+@media (max-width:768px){
+	.tyteam, .zonecontent .zonecontent th, td, .innerclose {font-size: 14px!important;}
+	.header h2, .close, .sportslatesthd {font-size: 16px!important;}
+	.close {padding-right:10px!important; padding-left:10px!important;}
+}
+@media (max-width:600px){
+	.tyteam, th, td, .innerclose{font-size: 12px!important;}
+	.header h2, .close, .sportslatesthd {font-size: 14px!important;}
+	.close {padding-right:5px!important; padding-left:5px!important;}
+}
+@-webkit-keyframes zoom {
+    from {-webkit-transform:scale(0)} 
+    to {-webkit-transform:scale(1)}
+}
+@keyframes zoom {
+    from {transform:scale(0)} 
+    to {transform:scale(1)}
+}
