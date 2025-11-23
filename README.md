@@ -72,3 +72,32 @@ https://www.apachefriends.org
 **5️⃣ Import the Database**
 - Open phpMyAdmin
 - Create a database:
+  - pdamldatabase
+    - Tablese
+      - useraccess
+        - pin_id INT(11) NOT NULL AUTO_INCREMENT
+        - userbmiskey VARCHAR(50) NOT NULL DEFAULT
+        - userfullname VARCHAR(90) NOT NULL DEFAULT
+        - username VARCHAR(90) NOT NULL DEFAULt
+        - userpassword VARCHAR(90) NOT NULL DEFAULT
+        - useremail VARCHAR(50) NOT NULL DEFAULT
+        - userdate VARCHAR(50) NOT NULL DEFAULT
+        - userprofilepic VARCHAR(50) NOT NULL DEFAULT
+        - accesslevel VARCHAR(50) NOT NULL DEFAULT
+        - statuslog VARCHAR(50) NOT NULL DEFAULT
+      - predictvoterturnout
+        - area_id INT AUTO_INCREMENT
+        - area_name VARCHAR(255)
+        - pridect_state VARCHAR(255)
+        - useremail VARCHAR(255)
+        - prev_turnout_2015 FLOAT
+        - prev_turnout_2019 FLOAT
+        - prev_turnout_2023 FLOAT
+        - votes_cast INT
+        - literacy_rate FLOAT
+        - unemployment_rate FLOAT
+        - median_income FLOAT
+        - urban FLOAT
+        - security_index FLOAT
+        - party_competitiveness FLOAT
+        - description TEXT
