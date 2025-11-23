@@ -14,7 +14,7 @@ Voter Turnout Prediction System is a PHP, MySQL, and Machine Learning powered pl
 
 **📁 Folder Structure**
 
-/pasml
+**/pasml**
 │
 ├── db_connnection.php # Database connection file
 ├── pdaml_db.php # Authentication / DB utilities
@@ -24,7 +24,7 @@ Voter Turnout Prediction System is a PHP, MySQL, and Machine Learning powered pl
 ├── viewpreviousvoterturnout.php # View previous records
 ├── deletepredictive.php # Delete prediction record
 │
-├── web/
+**├── web/**
 │ ├── visualization.php # Chart visualization
 │ ├── pastpredictive.php # List of previous predictions
 │ └── assets/
@@ -32,7 +32,7 @@ Voter Turnout Prediction System is a PHP, MySQL, and Machine Learning powered pl
 │ ├── js/
 │ └── images/
 │
-└── api/
+**└── api/**
 ├── python_prediction.py # Python ML Prediction script
 ├── model.pkl # Trained ML model
 └── requirements.txt
