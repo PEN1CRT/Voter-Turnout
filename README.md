@@ -14,35 +14,46 @@ Voter Turnout Prediction System is a PHP, MySQL, and Machine Learning powered pl
 
 **📁 Folder Structure**
 
-**/pasml**
-│
-├── db_connnection.php # Database connection file
-├── pdaml_db.php # Authentication / DB utilities
-│
-├── dashboard.php # User dashboard
-├── predictvoterturnout.php # Handles ML prediction + insert record
-├── viewpreviousvoterturnout.php # View previous records
-├── deletepredictive.php # Delete prediction record
-│
-**├── web/**
-│ ├── visualization.php # Chart visualization
-│ ├── pastpredictive.php # List of previous predictions
-│ └── assets/
-│ ├── css/
-│ ├── js/
-│ └── images/
-│
-**└── api/**
-├── python_prediction.py # Python ML Prediction script
-├── model.pkl # Trained ML model
-└── requirements.txt
+**📁/pasml**
+- db_connnection.php # Database connection file
+-  pdaml_db.php # Authentication / DB utilities
+- dashboard.php # User dashboard
+- predictvoterturnout.php # Handles ML prediction + insert record
+- viewpreviousvoterturnout.php # View previous records
+- deletepredictive.php # Delete prediction record
+
+**📁 web/**
+- visualization.php # Chart visualization
+- pastpredictive.php # List of previous predictions
+- assets/
+- css/
+- js/
+- images/
+
+**📁 api/**
+- python_prediction.py # Python ML Prediction script
+- model.pkl # Trained ML model
+- requirements.txt
 
 **⚙️ Installation Guide**
 
 **1️⃣ Install XAMPP**
 Download XAMPP and install:
 https://www.apachefriends.org
-
 **Enable:**
 - Apache
 - MySQL
+
+**2️⃣ Clone or Download the Project**
+- bash
+- cd C:\xampp\htdocs\pasml
+- git init
+- git add .
+- git commit -m "Initial commit - voter turnout prediction system"
+- git clone https://github.com/PEN1CRT/voter-turnout-prediction.git
+- git push -u origin main
+
+
+**3️⃣ Import the Database**
+- Open phpMyAdmin
+- Create a database:
