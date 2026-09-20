@@ -10,107 +10,138 @@ if (!isset($_REQUEST['action'])) {
 switch ($_REQUEST['action']) {
 
     case "NEW_PDAML":
-        if (!empty($_POST['full_name']) && !empty($_POST['user_name']) &&
-            !empty($_POST['user_email']) && !empty($_POST['user_password']) &&
-            !empty($_POST['user_confirm'])) {
+    if (!empty($_POST['full_name']) &&
+        !empty($_POST['user_name']) &&
+        !empty($_POST['user_email']) &&
+        !empty($_POST['user_password']) &&
+        !empty($_POST['user_confirm'])
+    ) {
+        $conn = new mysqli("127.0.0.1", "root", "", "pdamldatabase", 3307);
+        $conn->set_charset("utf8mb4");
+        $sql = "CREATE TABLE IF NOT EXISTS pdmlaccess (
+            pin_id INT AUTO_INCREMENT PRIMARY KEY,
+            userbmiskey VARCHAR(50) NOT NULL,
+            userfullname VARCHAR(90) NOT NULL,
+            username VARCHAR(90) NOT NULL,
+            userpassword VARCHAR(255) NOT NULL,
+            useremail VARCHAR(50) NOT NULL,
+            userdate VARCHAR(50) NOT NULL,
+            userprofilepic VARCHAR(50) NOT NULL DEFAULT '',
+            accesslevel VARCHAR(50) NOT NULL DEFAULT 'User',
+            statuslog VARCHAR(50) NOT NULL DEFAULT 'Active'
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;";
 
-            if ($_POST['user_password'] != $_POST['user_confirm']) {
-                echo '<script>window.location="createaccount.php?pass_error=The passwords do not match. Please try again.";</script>';
-                exit;
-            }
+        $conn->query($sql); // ❗ If this fails, script STOPS
 
-            $email = $_POST['user_email'];
-            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                echo '<script>window.location="createaccount.php?pass_error=Invalid email format!";</script>';
-                exit;
-            }
-
-            // Check if email exists
-            $stmt = $conn->prepare("SELECT * FROM usersaccess WHERE useremail = ?");
-            $stmt->bind_param("s", $email);
-            $stmt->execute();
-            $result = $stmt->get_result();
-
-            if ($result->num_rows > 0) {
-                echo '<script>window.location="createaccount.php?pass_error=The Email already exists!";</script>';
-                exit;
-            }
-
-            $username = $_POST['user_name'];
-            $password = $_POST['user_password'];
-
-            // Check username + password combination
-            $stmt2 = $conn->prepare("SELECT * FROM usersaccess WHERE username = ? AND userpassword = ?");
-            $stmt2->bind_param("ss", $username, $password);
-            $stmt2->execute();
-            $result2 = $stmt2->get_result();
-
-            if ($result2->num_rows > 0) {
-                echo '<script>window.location="createaccount.php?pass_error=Your username or password is too weak. Please create a stronger one.";</script>';
-                exit;
-            }
-
-            // Generate random key
-            function randomAlphaNum($length = 8) {
-                $characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-                $pdamlresult = '';
-                for ($i = 0; $i < $length; $i++) {
-                    $pdamlresult .= $characters[mt_rand(0, strlen($characters) - 1)];
-                }
-                return $pdamlresult;
-            }
-
-            $userbmiskey = randomAlphaNum();
-            $day_register = date("l, F j, Y");
-
-            $stmt3 = $conn->prepare("INSERT INTO usersaccess (userbmiskey, userfullname, username, userpassword, useremail, userdate, userprofilepic, statuslog) VALUES (?, ?, ?, ?, ?, ?, '', 'Active')");
-            $stmt3->bind_param("ssssss", $userbmiskey, $_POST['full_name'], $username, $password, $email, $day_register);
-            if ($stmt3->execute()) {
-                session_start();
-                $_SESSION['user_id'] = $stmt3->insert_id;
-                $_SESSION['username'] = $username;
-                $_SESSION['useremail'] = $_POST['user_email'];
-                $_SESSION['fullname'] = $_POST['full_name'];
-                echo '<script>window.location="dashboard.php?reg_information=The Account creation was successful!";</script>';
-            } else {
-                echo "Error: " . $stmt3->error;
-            }
-
-        } else {
-            echo '<script>window.location="createaccount.php?pass_error=Kindly fill in all required fields.";</script>';
+        // Password match check
+        if ($_POST['user_password'] !== $_POST['user_confirm']) {
+            echo '<script>window.location="createaccount.php?pass_error=The passwords do not match.";</script>';
+            exit;
         }
-        break;
+        // Email validation
+        $email = $_POST['user_email'];
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            echo '<script>window.location="createaccount.php?pass_error=Invalid email format.";</script>';
+            exit;
+        }
+        // Check if email already exists
+        $stmt = $conn->prepare("SELECT pin_id FROM pdmlaccess WHERE useremail = ?");
+        if (!$stmt) {
+            die("Prepare failed: " . $conn->error);
+        }
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $stmt->store_result();
+
+        if ($stmt->num_rows > 0) {
+            echo '<script>window.location="createaccount.php?pass_error=The email already exists.";</script>';
+            exit;
+        }
+        $stmt->close();
+
+        // Generate random key
+        function randomAlphaNum($length = 8) {
+            $characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            return substr(str_shuffle($characters), 0, $length);
+        }
+
+        $userbmiskey  = randomAlphaNum();
+        $username     = $_POST['user_name'];
+        $fullname     = $_POST['full_name'];
+        $day_register = date("l, F j, Y");
+        $passwordHash = password_hash($_POST['user_password'], PASSWORD_DEFAULT);
+
+        // Insert user
+        $stmt3 = $conn->prepare("
+            INSERT INTO pdmlaccess 
+            (userbmiskey, userfullname, username, userpassword, useremail, userdate, userprofilepic, accesslevel, statuslog) 
+            VALUES (?, ?, ?, ?, ?, ?, '', 'User', 'Active')
+        ");
+
+        if (!$stmt3) {
+            die("Prepare failed: " . $conn->error);
+        }
+
+        $stmt3->bind_param(
+            "ssssss",
+            $userbmiskey,
+            $fullname,
+            $username,
+            $passwordHash,
+            $email,
+            $day_register
+        );
+
+        if ($stmt3->execute()) {
+            session_start();
+            $_SESSION['user_id']    = $stmt3->insert_id;
+            $_SESSION['username']  = $username;
+            $_SESSION['useremail'] = $email;
+            $_SESSION['fullname']  = $fullname;
+
+            echo '<script>window.location="dashboard.php?reg_information=Account created successfully.";</script>';
+        } else {
+            echo "Insert Error: " . $stmt3->error;
+        }
+
+        $stmt3->close();
+
+    } else {
+        echo '<script>window.location="createaccount.php?pass_error=Please fill in all required fields.";</script>';
+    }
+    break;
 
     case "LOGIN":
-        if (!empty($_POST['user_name']) && !empty($_POST['user_password'])) {
-            $user = $_POST['user_name'];
-            $pass = $_POST['user_password'];
+    if (!empty($_POST['user_name']) && !empty($_POST['user_password'])) {
 
-            $stmt = $conn->prepare("SELECT * FROM usersaccess WHERE username = ? AND userpassword = ?");
-            $stmt->bind_param("ss", $user, $pass);
-            $stmt->execute();
-            $result = $stmt->get_result();
-            $row = $result->fetch_assoc();
+        $user = $_POST['user_name'];
+        $pass = $_POST['user_password'];
 
-            if (!$row) {
-                echo '<script>window.location="newpridective.php?pass_error=Invalid Password or user name.";</script>';
-            } else {
-                session_start();
-                $_SESSION['user_id'] = $row['pin_id'];
-                $_SESSION['username'] = $row['username'];
-                $_SESSION['useremail'] = $row['useremail'];
-                $_SESSION['fullname'] = $row['userfullname'];
-                echo '<script>window.location="dashboard.php?reg_information=The account login was successful!";</script>';
-            }
-        } else {
-            echo '<script>window.location="newpridective.php?pass_error=Kindly fill in all required fields.";</script>';
+        $stmt = $conn->prepare("SELECT * FROM pdmlaccess WHERE username = ?");
+        $stmt->bind_param("s", $user);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $row = $result->fetch_assoc();
+
+        if (!$row || !password_verify($pass, $row['userpassword'])) {
+            echo '<script>window.location="./newpredictive.php?pass_error=Invalid username or password.";</script>';
+            exit;
         }
-        break;
+
+        session_start();
+        $_SESSION['user_id'] = $row['pin_id'];
+        $_SESSION['username'] = $row['username'];
+        $_SESSION['useremail'] = $row['useremail'];
+        $_SESSION['fullname'] = $row['userfullname'];
+
+        echo '<script>window.location="./dashboard.php?reg_information=Login successful!";</script>';
+    }
+    break;
 
     case "FORGOTTENPASS":
         if (!empty($_POST['user_email'])) {
             $email = $_POST['user_email'];
-            $stmt = $conn->prepare("SELECT * FROM usersaccess WHERE useremail = ?");
+            $stmt = $conn->prepare("SELECT * FROM pdmlaccess WHERE useremail = ?");
             $stmt->bind_param("s", $email);
             $stmt->execute();
             $result = $stmt->get_result();
@@ -128,7 +159,7 @@ switch ($_REQUEST['action']) {
         session_start();
         session_unset();
         session_destroy();
-        echo '<script>window.location="./newpridective.php"; </script>';
+        echo '<script>window.location="./newpredictive.php"; </script>';
         exit; 
     break;
     default:

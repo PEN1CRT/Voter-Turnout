@@ -7,7 +7,7 @@ if (!isset($_GET['id'])) {
 
 $area_id = intval($_GET['id']);
 
-$sql = "SELECT * FROM predictvoterturnout WHERE area_id=?";
+$sql = "SELECT * FROM pdmlvoterturnout WHERE area_id=?";
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("i", $area_id);
 $stmt->execute();
@@ -17,9 +17,6 @@ $data = $result->fetch_assoc();
 if (!$data) {
     die("Record not found.");
 }
-
-
-
 
 //  FIX 1: Define missing variables from the database
 

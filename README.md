@@ -50,7 +50,7 @@ https://www.apachefriends.org
 - git init
 - git add .
 - git commit -m "Initial commit - voter turnout prediction system"
-- git clone https://github.com/PEN1CRT/voter-turnout-prediction.git
+- git clone https://github.com/PEN1CRT/Voter-Turnout.git
 - git push -u origin main
 
 **🤖 Python ML Model Setup**

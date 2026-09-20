@@ -1,10 +1,10 @@
 <?php 
 include_once './db_connnection.php'; 
-// Fetch all records from 'predictvoterturnout'
+// Fetch all records from 'pdmlvoterturnout'
 $useremail = isset($_SESSION['useremail']) ? $_SESSION['useremail'] : ''; 
 $sql = "SELECT area_id, description, pridect_state, prev_turnout_2015, 
         prev_turnout_2019, prev_turnout_2023 
-        FROM predictvoterturnout 
+        FROM pdmlvoterturnout 
         WHERE useremail = '" . $conn->real_escape_string($useremail) . "'";
 $result = $conn->query($sql);
 

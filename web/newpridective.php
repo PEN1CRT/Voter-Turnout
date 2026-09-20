@@ -33,7 +33,7 @@
 						<div class="input-wrapper">
 							<label for="full_name" class="form-label">Password <font style="color:#FE0505">*</font></label>
 							<i class="fa fa fa-lock"></i>
-							<input type="text" name="user_password" class="form-control" required>
+							<input type="password" name="user_password" class="form-control" required>
 						</div>   
 						<div class="mb-3"><br /></div>
 						<p style="text-align:center; padding:5px 0px;"> <button class="btn-submit" name="action" value="LOGIN" style="width:120px !important;">  Login </button> &nbsp; <input type="reset" style="width:120px !important;" class="btn-submit" value="Cancel" /></p> <br />            

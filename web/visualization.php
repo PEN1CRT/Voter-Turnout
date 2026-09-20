@@ -123,7 +123,7 @@ $time_register = date("h:i:sa");
 $description = "A voter turnout prediction on " . $day_register . " at " . $time_register . ".";
 
 // Prepare the SQL with placeholders
-$stmt = $conn->prepare("INSERT INTO predictvoterturnout (
+$stmt = $conn->prepare("INSERT INTO pdmlvoterturnout (
     area_name,
     pridect_state,
     useremail,

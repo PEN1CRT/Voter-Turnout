@@ -6,8 +6,7 @@ $db_name = 'pdamldatabase';
 $db_port = 3307;
 
 // Connect to MySQL server (without specifying database yet)
-$conn = new mysqli($db_host, $db_username, $db_password, '', $db_port);
-
+$conn = new mysqli($db_host, $db_username, $db_password, $db_name, $db_port);
 // Check connection
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
@@ -23,9 +22,8 @@ $conn->select_db($db_name) or die("Error selecting database: " . $conn->error);
 
 // Set charset
 $conn->set_charset("utf8");
-
-// Create 'usersaccess' table
-$sql_users = "CREATE TABLE IF NOT EXISTS usersaccess (
+// Create 'pdmlaccess' table
+$sql_users = "CREATE TABLE IF NOT EXISTS pdmlaccess (
     pin_id INT(11) NOT NULL AUTO_INCREMENT,
     userbmiskey VARCHAR(50) NOT NULL DEFAULT '',
     userfullname VARCHAR(90) NOT NULL DEFAULT '',
@@ -40,11 +38,11 @@ $sql_users = "CREATE TABLE IF NOT EXISTS usersaccess (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;";
 
 if (!$conn->query($sql_users)) {
-    die("Error creating table 'usersaccess': " . $conn->error);
+    die("Error creating table 'pdmlaccess': " . $conn->error);
 }
 
-// Create 'predictvoterturnout' table
-$sql_predict = "CREATE TABLE IF NOT EXISTS predictvoterturnout (
+// Create 'pdmlvoterturnout' table
+$sql_predict = "CREATE TABLE IF NOT EXISTS pdmlvoterturnout (
     area_id INT(11) NOT NULL AUTO_INCREMENT,
     area_name VARCHAR(100) NOT NULL,
     pridect_state VARCHAR(100) NOT NULL,
@@ -65,6 +63,6 @@ $sql_predict = "CREATE TABLE IF NOT EXISTS predictvoterturnout (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;";
 
 if (!$conn->query($sql_predict)) {
-    die("Error creating table 'predictvoterturnout': " . $conn->error);
+    die("Error creating table 'pdmlvoterturnout': " . $conn->error);
 }
 ?>
